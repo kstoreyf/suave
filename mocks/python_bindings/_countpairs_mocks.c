@@ -2497,6 +2497,13 @@ static PyObject *countpairs_convert_3d_proj_counts_to_amplitude(PyObject *self, 
         //Error has already been set -> simply return
         Py_RETURN_NONE;
     }
+    if(ncomponents != npb) {
+        char msg[1024];
+        snprintf(msg, 1024, "ERROR: In %s: ncomponents=%d must equal the number of elements in the paircount arrays (%"PRId64")",
+                 __FUNCTION__, ncomponents, npb);
+        countpairs_mocks_error_out(module, msg);
+        Py_RETURN_NONE;
+    }
      /* Interpret the input objects as numpy arrays. */
     const int requirements = NPY_ARRAY_IN_ARRAY;
     PyObject *dd_array = NULL, *dr_array = NULL, *rd_array = NULL, *rr_array = NULL, *trr_array = NULL;
